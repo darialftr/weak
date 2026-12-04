@@ -36,7 +36,7 @@
     const key = button.dataset.meal;
     meals[key] = !meals[key];
     saveMeals(meals);
-    renderMeals();
+    renderMeals();\n\n  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {\n    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));\n  }
     showToast(meals[key] ? "Notat. Continuă să ai grijă de tine." : "Bifat eliminat.");
   }));
   renderMeals();
