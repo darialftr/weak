@@ -49,17 +49,27 @@
     </section>
 
     <section class="screen" id="screen-care" data-screen="care" hidden>
-      <p class="eyebrow">02 / CARE</p>
-      <h1>No bargaining.<br>Basic care.</h1>
-      <p class="lead">Bifează ce ai făcut. Acestea sunt repere, nu reguli restrictive.</p>
-      <div class="meal-list">
-        <button class="meal-row" data-meal="morning" aria-pressed="false"><span class="meal-time">01</span><span class="meal-name">Dimineață</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
-        <button class="meal-row" data-meal="midday" aria-pressed="false"><span class="meal-time">02</span><span class="meal-name">La mijlocul zilei</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
-        <button class="meal-row" data-meal="evening" aria-pressed="false"><span class="meal-time">03</span><span class="meal-name">Seara</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
-        <button class="meal-row" data-meal="extra" aria-pressed="false"><span class="meal-time">+</span><span class="meal-name">Gustare / alt moment</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
-      </div>
-      <p class="care-note">Bifele sunt doar pentru evidență. Nu sunt un scor și nu stabilesc când ai voie să mănânci.</p>
-      <div class="boundary-card"><span>REMINDER</span><p>Nu amâna mâncarea ca pedeapsă. Corpul tău are nevoie de energie și când nu ai poftă.</p></div>
+      <p class="eyebrow">02 / FOOD LOG</p>
+      <h1>Write it<br>down.</h1>
+      <p class="lead">Înregistrează ce ai mâncat. Fără note, fără judecată.</p>
+      <form class="food-form" id="food-form">
+        <label class="field-label" for="food-description">WHAT DID YOU EAT?</label>
+        <textarea id="food-description" rows="2" maxlength="240" placeholder="Descrie masa sau gustarea..." required></textarea>
+        <label class="field-label photo-label" for="food-photo">ADD A PHOTO <span>OPTIONAL</span></label>
+        <input id="food-photo" class="file-input" type="file" accept="image/*" capture="environment">
+        <label class="photo-picker" for="food-photo"><span>＋</span><strong>Choose photo</strong><small>Camera or photo library</small></label>
+        <div class="photo-preview-wrap" id="photo-preview-wrap" hidden><img id="photo-preview" alt="Preview of your food"><button type="button" id="remove-photo" class="text-button">REMOVE PHOTO</button></div>
+        <p class="field-label tag-heading">HOW DID THIS MEAL FEEL?</p>
+        <div class="food-tags" role="group" aria-label="Meal reflection">
+          <button type="button" class="food-tag" data-food-tag="nourishing" aria-pressed="false">NOURISHING</button>
+          <button type="button" class="food-tag" data-food-tag="in-between" aria-pressed="false">IN BETWEEN</button>
+          <button type="button" class="food-tag" data-food-tag="less-nourishing" aria-pressed="false">LESS NOURISHING</button>
+        </div>
+        <p class="tag-note">Eticheta este doar o observație despre masă. Nu este un verdict despre tine.</p>
+        <button class="primary-button save-food" type="submit">SAVE ENTRY <span>↗</span></button>
+      </form>
+      <div class="food-log-heading"><span class="eyebrow">TODAY / RECORD</span><span id="food-entry-count">0 ENTRIES</span></div>
+      <div id="food-entries" class="food-entries"><p class="empty-log">Nicio înregistrare încă.</p></div>
     </section>
 
     <section class="screen" id="screen-reset" data-screen="reset" hidden>
@@ -80,7 +90,7 @@
 
   <nav class="tabbar" aria-label="Main navigation">
     <button class="tab active" data-tab="home" aria-current="page"><span>⌂</span>HOME</button>
-    <button class="tab" data-tab="care"><span>＋</span>CARE</button>
+    <button class="tab" data-tab="care"><span>＋</span>FOOD</button>
     <button class="tab" data-tab="reset"><span>↻</span>RESET</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
