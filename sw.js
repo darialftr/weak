@@ -1,4 +1,4 @@
-const CACHE = "weak-static-v2";
+const CACHE = "weak-static-v3";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
