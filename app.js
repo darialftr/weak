@@ -5,7 +5,6 @@
   const dateKey = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
   const yesterday = new Date(now); yesterday.setDate(yesterday.getDate()-1);
   const yesterdayKey = [yesterday.getFullYear(), String(yesterday.getMonth()+1).padStart(2,"0"), String(yesterday.getDate()).padStart(2,"0")].join("-");
-  $("#today-label").textContent = "TODAY / " + new Intl.DateTimeFormat("en",{weekday:"short",day:"2-digit",month:"short"}).format(now).toUpperCase();
 
   const safeGet = (key, fallback) => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
   const safeSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
@@ -36,15 +35,15 @@
     checkinButton.disabled=checked;
     checkinButton.innerHTML=checked?'CHECKED IN <span>✓</span>':'I SHOWED UP <span>↗</span>';
     $("#daily-prompt").textContent=checked?"Ai făcut check-in-ul de azi.":"Ai apărut pentru tine azi?";
-    $("#daily-description").textContent=checked?"Bine. Nu trebuie să demonstrezi nimic în plus.":"Un check-in sincer. Nu trebuie să fie o zi perfectă.";
-    checkinStatus.textContent=checked?"Check-in salvat. Mâine poți continua.":"Streak-ul urmărește consecvența check-in-ului, nu mâncarea sau corpul tău.";
+    $("#daily-description").textContent=checked?"Check-in complet. Nu complica lucrurile.":"Un singur lucru de făcut. Fără discursuri.";
+    checkinStatus.textContent=checked?"Salvat. Revino mâine.":"Streak-ul urmărește consecvența check-in-ului, nu mâncarea sau corpul tău.";
     const count=streakLength(); $("#streak-count").textContent=count;
-    $("#streak-copy").textContent=count===0?"Începe cu check-in-ul de azi.":count===1?"O zi în care ai revenit la tine.": "Consecvență, zi după zi.";
+    $("#streak-copy").textContent=count===0?"Nu ai bifat azi. Începe acum.":count===1?"O zi. Repetă mâine.": "Ai construit consecvență. Păstreaz-o.";
   }
   checkinButton.addEventListener("click",()=>{
     history[dateKey]=true;
     if(!safeSet("weak-checkin-history",history)) return showToast("Nu am putut salva check-in-ul.");
-    renderCheckin(); showToast("Check-in salvat. Revino mâine.");
+    renderCheckin(); showToast("Salvat. Revino mâine.");
   });
   renderCheckin();
 
