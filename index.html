@@ -17,61 +17,61 @@
   <main class="app">
     <header class="topbar">
       <a class="wordmark" href="#" aria-label="weak, home">weak<span>.</span></a>
-      <span class="date-label" id="today-label">TODAY / —</span>
+      
     </header>
 
     <section class="screen active" id="screen-home" data-screen="home">
       <p class="eyebrow">01 / DAILY STANDARD</p>
-      <h1>Show up.<br>Even quietly.</h1>
-      <p class="lead">Nu ai nevoie de chef ca să ai grijă de tine. Ai nevoie de un pas. Apoi încă unul.</p>
+      <h1>No excuses.<br>Just show up.</h1>
+      <p class="lead">Nu negocia cu lucrurile de bază. Fă check-in-ul. Continuă.</p>
 
       <article class="streak-card">
         <div>
           <p class="eyebrow">CURRENT STREAK</p>
           <div class="streak-number"><span id="streak-count">0</span><small> DAYS</small></div>
-          <p class="streak-copy" id="streak-copy">Începe cu check-in-ul de azi.</p>
+          <p class="streak-copy" id="streak-copy">Nu ai bifat azi. Începe acum.</p>
         </div>
         <div class="streak-mark" aria-hidden="true">✳</div>
       </article>
 
       <div class="daily-card">
         <p class="eyebrow">TODAY'S CHECK-IN</p>
-        <h2 id="daily-prompt">Ai apărut pentru tine azi?</h2>
-        <p id="daily-description">Un check-in sincer. Nu trebuie să fie o zi perfectă.</p>
+        <h2 id="daily-prompt">Ai făcut ce ai spus că faci?</h2>
+        <p id="daily-description">Un singur lucru de făcut. Fără discursuri.</p>
         <button class="primary-button" id="checkin-button" type="button">I SHOWED UP <span>↗</span></button>
-        <p class="small-print" id="checkin-status">Streak-ul urmărește consecvența check-in-ului, nu mâncarea sau corpul tău.</p>
+        <p class="small-print" id="checkin-status">Streak-ul urmărește check-in-ul zilnic. Nu mesele, nu greutatea.</p>
       </div>
 
       <div class="bottom-quote">
         <span>THE STANDARD</span>
-        <p>Nu te abandona doar pentru că azi e greu.</p>
+        <p>Nu transforma o zi ratată într-o săptămână ratată.</p>
       </div>
     </section>
 
     <section class="screen" id="screen-care" data-screen="care" hidden>
       <p class="eyebrow">02 / CARE</p>
-      <h1>Basic needs.<br>No debate.</h1>
-      <p class="lead">Repere flexibile pentru ziua ta. Nu sunt limite și nu trebuie câștigate.</p>
+      <h1>No bargaining.<br>Basic care.</h1>
+      <p class="lead">Bifează ce ai făcut. Acestea sunt repere, nu reguli restrictive.</p>
       <div class="meal-list">
         <button class="meal-row" data-meal="morning" aria-pressed="false"><span class="meal-time">01</span><span class="meal-name">Dimineață</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
         <button class="meal-row" data-meal="midday" aria-pressed="false"><span class="meal-time">02</span><span class="meal-name">La mijlocul zilei</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
         <button class="meal-row" data-meal="evening" aria-pressed="false"><span class="meal-time">03</span><span class="meal-name">Seara</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
         <button class="meal-row" data-meal="extra" aria-pressed="false"><span class="meal-time">+</span><span class="meal-name">Gustare / alt moment</span><span class="meal-status">NOTED</span><span class="check">✓</span></button>
       </div>
-      <p class="care-note">Poți mânca ori de câte ori îți este foame sau ai nevoie. Bifele sunt doar o notiță, nu un scor.</p>
+      <p class="care-note">Bifele sunt doar pentru evidență. Nu sunt un scor și nu stabilesc când ai voie să mănânci.</p>
       <div class="boundary-card"><span>REMINDER</span><p>Nu amâna mâncarea ca pedeapsă. Corpul tău are nevoie de energie și când nu ai poftă.</p></div>
     </section>
 
     <section class="screen" id="screen-reset" data-screen="reset" hidden>
       <p class="eyebrow">03 / RESET</p>
-      <h1>Next step.<br>Not punishment.</h1>
-      <p class="lead">Când simți că te blochezi, alege ceva mic și concret.</p>
+      <h1>Reset.<br>Then continue.</h1>
+      <p class="lead">Fără dramatizare. Alege următorul pas și fă-l.</p>
       <div class="reset-list">
         <button class="reset-option" data-tip="Alege ceva familiar și ușor de pregătit. Nu trebuie să fie perfect."><span>01</span><strong>Keep it simple.</strong><small>Un lucru ușor, acum.</small><b>↗</b></button>
         <button class="reset-option" data-tip="Stai lângă cineva în care ai încredere sau trimite-i un mesaj. Nu trebuie să duci totul singură."><span>02</span><strong>Don't isolate.</strong><small>Caută puțină companie.</small><b>↗</b></button>
         <button class="reset-option" data-tip="Alege următorul pas posibil. Dacă lipsa poftei sau teama de mâncare persistă, spune-i unui adult de încredere și cere ajutor."><span>03</span><strong>One next step.</strong><small>Acțiune, nu negociere.</small><b>↗</b></button>
       </div>
-      <div class="tip-panel" id="tip-panel" role="status" aria-live="polite">Alege un card pentru un reminder.</div>
+      <div class="tip-panel" id="tip-panel" role="status" aria-live="polite">Selectează un pas.</div>
       <label class="note-label" for="note">PRIVATE NOTE</label>
       <textarea id="note" rows="3" maxlength="400" placeholder="Ce ai nevoie să-ți amintești?"></textarea>
       <div class="note-footer"><span id="save-status">Salvat doar pe acest dispozitiv.</span><button id="clear-note" class="text-button" type="button">CLEAR</button></div>
